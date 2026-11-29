@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nQD2AL5SZct7yaqnjGwLVmYNjaIdUs9TH6n6E2639bU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uynUpGwR3GIneE8KLIg+QCUIOHLYQOj0Uy7Ss66p/DI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Noore Studios: the intro</title>
@@ -30,9 +30,15 @@ video { display: block; width: 100%; background: #050505; border: 1px solid var(
 .wide video { aspect-ratio: 16 / 9; object-fit: cover; max-height: calc(100dvh - 190px); }
 .pill { display: inline-block; justify-self: start; border: 1px solid rgb(242 239 233 / .6); border-radius: 999px; padding: 13px 26px; font: 13px/1 var(--mono); letter-spacing: .06em; text-decoration: none; background: none; color: var(--fg); cursor: pointer; transition: background .2s, color .2s; }
 .pill:hover { background: var(--fg); color: #000; }
-.cover { position: relative; isolation: isolate; align-content: end; }
-.cover video { position: absolute; inset: -20% 0 auto; z-index: -1; height: 100%; object-fit: cover; border: 0; }
-.cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 38%, #000 62%); }
+.cover { position: relative; isolation: isolate; align-content: end; background: #000 url(clips/cover.jpg) center / cover no-repeat; }
+.cover.is-live { background-image: none; }
+/* the site's own particle logo, running here (cover.js); the still stays without WebGL */
+.cover .live { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1s ease; }
+.cover .live.is-on { opacity: 1; }
+.cover .live canvas { touch-action: pan-x !important; }
+.cover .text { pointer-events: none; gap: 8px; }
+.cover h1 { font-size: clamp(32px, 4.4vw, 76px); }
+.cover .serif { font-size: clamp(20px, 2vw, 34px); }
 .walk { justify-items: center; align-content: center; text-align: center; }
 .walk .frame { position: relative; width: min(100%, calc((100dvh - 290px) * 16 / 9)); min-width: min(100%, 300px); aspect-ratio: 16 / 9; }
 .walk video { height: 100%; object-fit: contain; }
@@ -63,7 +69,7 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
 <main class="deck" id="deck" tabindex="0" aria-label="The intro, slide by slide">
 
   <section class="slide cover" aria-label="Cover">
-    <video src="clips/morph.mp4" poster="clips/morph.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="live" id="live" role="img" aria-label="The Noore Studios particle logo. Move over it to stir it."></div>
     <div class="text">
       <h1>Welcome to your universe</h1>
       <p class="serif">The intro for Noore Studios</p>
@@ -194,6 +200,26 @@ const missing = () => { document.getElementById('soon').hidden = false; walk.hid
 walk.addEventListener('error', missing);
 if (walk.error) missing();
 arrive(0);
+
+// the cover's logo runs only while the cover is on screen
+const live = document.getElementById('live');
+let stage = null, wanted = false, busy = false;
+async function cover() {
+  wanted = now === 0;
+  if (busy) return;
+  if (!wanted) { if (stage) { stage.dispose(); stage = null; live.classList.remove('is-on'); live.replaceChildren(); } return; }
+  if (stage) return;
+  busy = true;
+  try {
+    const { start } = await import('./cover.js');
+    stage = await start(live, 'logo.png', calm.matches);
+    live.parentElement.classList.add('is-live');
+  } catch (e) { live.replaceChildren(); wanted = false; console.warn('live logo unavailable', e); return; }
+  finally { busy = false; }
+  if (now !== 0) cover();
+}
+deck.addEventListener('scroll', () => { clearTimeout(cover.t); cover.t = setTimeout(cover, 250); }, { passive: true });
+cover();
 </script>
 </body>
 </html>
