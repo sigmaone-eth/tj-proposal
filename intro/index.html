@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nQD2AL5SZct7yaqnjGwLVmYNjaIdUs9TH6n6E2639bU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Noore Studios: the intro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono&display=swap">
+<style>
+/* The site's own look (black, its three typefaces, no new colours), one slide per screen, moving sideways. */
+:root { --fg: #f2efe9; --muted: #a09c95; --line: rgb(242 239 233 / .2); --head: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'Space Mono', ui-monospace, Menlo, monospace; --serif: 'Cormorant Garamond', Georgia, serif; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--fg); font-family: var(--head); -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.deck { display: flex; height: 100dvh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.deck::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; padding: clamp(24px, 5vh, 56px) clamp(22px, 5vw, 84px) 84px; display: grid; gap: clamp(20px, 3vw, 56px); align-items: center; }
+.split { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+h1, h2 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; line-height: 1.02; }
+h1 { font-size: clamp(44px, 6.6vw, 112px); }
+h2 { font-size: clamp(30px, 3.6vw, 60px); }
+p { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.text { display: grid; gap: 20px; }
+.serif { font-family: var(--serif); font-style: italic; color: var(--fg); font-size: clamp(24px, 2.6vw, 44px); line-height: 1.15; }
+video { display: block; width: 100%; background: #050505; border: 1px solid var(--line); }
+.wide video { aspect-ratio: 16 / 9; object-fit: cover; max-height: calc(100dvh - 190px); }
+.pill { display: inline-block; justify-self: start; border: 1px solid rgb(242 239 233 / .6); border-radius: 999px; padding: 13px 26px; font: 13px/1 var(--mono); letter-spacing: .06em; text-decoration: none; background: none; color: var(--fg); cursor: pointer; transition: background .2s, color .2s; }
+.pill:hover { background: var(--fg); color: #000; }
+.cover { position: relative; isolation: isolate; align-content: end; }
+.cover video { position: absolute; inset: -20% 0 auto; z-index: -1; height: 100%; object-fit: cover; border: 0; }
+.cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 38%, #000 62%); }
+.walk { justify-items: center; align-content: center; text-align: center; }
+.walk .frame { position: relative; width: min(100%, calc((100dvh - 290px) * 16 / 9)); min-width: min(100%, 300px); aspect-ratio: 16 / 9; }
+.walk video { height: 100%; object-fit: contain; }
+.soon { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; padding: 20px; border: 1px dashed var(--line); background: #050505; font: 13px/1.6 var(--mono); color: var(--muted); }
+.soon[hidden] { display: none; }
+dl { display: grid; margin: 0; width: 100%; border-top: 1px solid var(--line); }
+dl div { display: grid; grid-template-columns: minmax(110px, 1fr) 2.6fr; gap: 20px; padding: clamp(10px, 1.7vh, 18px) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { font-size: clamp(16px, 1.3vw, 21px); }
+dd { margin: 0; color: var(--muted); font-size: clamp(15px, 1.2vw, 19px); line-height: 1.45; }
+.phones { display: flex; justify-content: center; gap: clamp(12px, 2vw, 32px); }
+.phones video { width: auto; height: min(68dvh, 720px); aspect-ratio: 390 / 844; object-fit: cover; border-radius: 26px; min-width: 0; }
+ol { margin: 0; padding: 0; list-style: none; width: 100%; border-top: 1px solid var(--line); }
+ol li { padding: clamp(10px, 1.8vh, 20px) 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.6vw, 26px); line-height: 1.35; }
+ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 17px); }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(22px, 5vw, 84px) max(16px, env(safe-area-inset-bottom)); font: 12px/1 var(--mono); color: var(--muted); pointer-events: none; background: linear-gradient(transparent, #000 60%); }
+.bar > * { pointer-events: auto; }
+.bar .go { display: flex; gap: 10px; }
+.bar button { width: 46px; height: 42px; border: 1px solid var(--line); border-radius: 999px; background: #000; color: var(--fg); font: 16px/1 var(--mono); cursor: pointer; }
+.bar button:disabled { opacity: .3; cursor: default; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .phones video { height: auto; width: calc(50% - 8px); border-radius: 16px; }
+  dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="The intro, slide by slide">
+
+  <section class="slide cover" aria-label="Cover">
+    <video src="clips/morph.mp4" poster="clips/morph.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="text">
+      <h1>Welcome to your universe</h1>
+      <p class="serif">The intro for Noore Studios</p>
+    </div>
+  </section>
+
+  <section class="slide walk" aria-label="Video walkthrough">
+    <h2>Let me show you around</h2>
+    <div class="frame">
+      <video id="walkthrough" src="clips/walkthrough.mp4" controls playsinline preload="metadata"></video>
+      <div class="soon" id="soon" hidden>Video coming soon</div>
+    </div>
+  </section>
+
+  <section class="slide split" aria-label="The idea">
+    <div class="text">
+      <h2>You wanted a way into another dimension</h2>
+      <p>An image people touch with their hands, that breaks apart and carries them into your world. So your photos became the world.</p>
+      <p class="serif">noor, the Arabic word for light</p>
+    </div>
+    <div class="wide"><video src="clips/figure.mp4" poster="clips/figure.jpg" muted loop playsinline preload="metadata" aria-label="A photo rises as a 3D figure, bursts into a spiral of particles and comes back"></video></div>
+  </section>
+
+  <section class="slide split" aria-label="The logo becomes the galaxy">
+    <div class="text">
+      <h2>Your logo becomes a galaxy</h2>
+      <p>The name is made of particles. Stir them with the mouse, or press and hold to pull them in. Then the same particles fly out and form the galaxy.</p>
+    </div>
+    <div class="wide"><video src="clips/morph.mp4" poster="clips/morph.jpg" muted loop playsinline preload="metadata" aria-label="The particle logo is stirred, then becomes the galaxy"></video></div>
+  </section>
+
+  <section class="slide split" aria-label="Travel">
+    <div class="text">
+      <h2>Every photo is in there</h2>
+      <p>All 58, as polaroids on a film that winds through space. Drag, scroll or swipe to travel. The small map shows where you are.</p>
+    </div>
+    <div class="wide"><video src="clips/travel.mp4" poster="clips/travel.jpg" muted loop playsinline preload="metadata" aria-label="Travelling through the photos of the galaxy"></video></div>
+  </section>
+
+  <section class="slide split" aria-label="Hand control">
+    <div class="text">
+      <h2>Then put the mouse down</h2>
+      <p>With a webcam, visitors move through it with their hands. The camera image stays on their device and is never uploaded.</p>
+    </div>
+    <dl>
+      <div><dt>Right hand</dt><dd>Draw circles to travel: clockwise to go on, the other way to go back</dd></div>
+      <div><dt>Left hand</dt><dd>Point at a photo, then pinch and hold to open it</dd></div>
+      <div><dt>One fist</dt><dd>With a figure open, it bursts into particles that follow your hand</dd></div>
+      <div><dt>Both fists</dt><dd>A bigger burst between your hands</dd></div>
+      <div><dt>Left fist</dt><dd>In the galaxy, rise up and see it all from above</dd></div>
+      <div><dt>Pinch on ENTER</dt><dd>Hold it to go into the site. Pinch and hold anywhere else to go back</dd></div>
+    </dl>
+  </section>
+
+  <section class="slide split" aria-label="Into the site">
+    <div class="text">
+      <h2>And through, into your work</h2>
+      <p>ENTER pulls you into the light and out on Selected Work. Anyone in a hurry can press Enter the site at any time.</p>
+    </div>
+    <div class="wide"><video src="clips/site.mp4" poster="clips/site.jpg" muted loop playsinline preload="metadata" aria-label="Entering the site through the figure"></video></div>
+  </section>
+
+  <section class="slide split" aria-label="On a phone">
+    <div class="text">
+      <h2>It fits in a pocket</h2>
+      <p>On a phone it all works by touch: tap a photo to open it, swipe to travel, press and hold to burst it. No camera needed.</p>
+    </div>
+    <div class="phones">
+      <video src="clips/phone-travel.mp4" poster="clips/phone-travel.jpg" muted loop playsinline preload="metadata" aria-label="Swiping through the galaxy on a phone"></video>
+      <video src="clips/phone-figure.mp4" poster="clips/phone-figure.jpg" muted loop playsinline preload="metadata" aria-label="Opening and bursting a photo on a phone"></video>
+    </div>
+  </section>
+
+  <section class="slide split" aria-label="Your turn">
+    <div class="text">
+      <h2>Your turn to play</h2>
+      <p>Best on a computer with a webcam. Come back and tell me what you love and what you'd change.</p>
+      <a class="pill" href="https://noore-studios.pages.dev" target="_blank" rel="noopener">Open the site</a>
+    </div>
+    <ol>
+      <li>Does it feel like entering another dimension?</li>
+      <li>Does the burst do what you pictured for the pixels?</li>
+      <li>Names, notes and credits for each shoot <span>The ones on the site now are samples</span></li>
+      <li>Your Instagram and clients or press</li>
+      <li>Your final photo picks and pairs</li>
+      <li>Your domain name</li>
+    </ol>
+  </section>
+
+</main>
+<nav class="bar" aria-label="Slides">
+  <span id="count" aria-live="polite"></span>
+  <span class="go"><button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="next" aria-label="Next slide">→</button></span>
+</nav>
+<script>
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let now = -1;
+const go = (i) => deck.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * deck.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+function arrive(i) {
+  if (i === now) return;
+  now = i;
+  count.textContent = `${i + 1} / ${slides.length}`;
+  prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  slides.forEach((s, k) => {
+    s.inert = k !== i;
+    for (const v of s.querySelectorAll('video')) {
+      if (k !== i) v.pause();
+      else if (v.muted && !calm.matches) { v.currentTime = 0; v.play().catch(() => {}); }
+      if (calm.matches && v.muted) v.controls = true;
+    }
+  });
+}
+const here = () => Math.round(deck.scrollLeft / deck.clientWidth);
+deck.addEventListener('scroll', () => arrive(here()), { passive: true });
+addEventListener('resize', () => { deck.scrollLeft = now * deck.clientWidth; });
+prev.addEventListener('click', () => go(now - 1));
+next.addEventListener('click', () => go(now + 1));
+addEventListener('keydown', (e) => {
+  if (e.target.closest('video, a')) return;
+  if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(now + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(now - 1); }
+});
+const walk = document.getElementById('walkthrough');
+const missing = () => { document.getElementById('soon').hidden = false; walk.hidden = true; };
+walk.addEventListener('error', missing);
+if (walk.error) missing();
+arrive(0);
+</script>
+</body>
+</html>
