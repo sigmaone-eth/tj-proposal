@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wz5DcH7FJOUoVBrZIYt9pCV3CUbJKdc2WhxxdCHxFHQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J4uvxuahJi1WaUb/povDBjj7682w5/vWu2sjpwo0jqA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Noore Studios: the intro</title>
+<title>Noore Studios: intro and admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono&display=swap">
@@ -21,33 +21,23 @@ a { color: inherit; }
 .slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; padding: clamp(24px, 5vh, 56px) clamp(22px, 5vw, 84px) 84px; display: grid; gap: clamp(20px, 3vw, 56px); align-items: center; }
 .split { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
 h1, h2 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; line-height: 1.02; }
-h1 { font-size: clamp(44px, 6.6vw, 112px); }
+h1 { font-size: clamp(34px, 4vw, 68px); }
 h2 { font-size: clamp(30px, 3.6vw, 60px); }
 p { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 .text { display: grid; gap: 20px; }
 .serif { font-family: var(--serif); font-style: italic; color: var(--fg); font-size: clamp(24px, 2.6vw, 44px); line-height: 1.15; }
 video { display: block; width: 100%; background: #050505; border: 1px solid var(--line); }
 .wide video { aspect-ratio: 16 / 9; object-fit: cover; max-height: calc(100dvh - 190px); }
-.pill { display: inline-block; justify-self: start; border: 1px solid rgb(242 239 233 / .6); border-radius: 999px; padding: 13px 26px; font: 13px/1 var(--mono); letter-spacing: .06em; text-decoration: none; background: none; color: var(--fg); cursor: pointer; transition: background .2s, color .2s; }
-.pill:hover { background: var(--fg); color: #000; }
-.cover { position: relative; isolation: isolate; align-content: end; background: #000 url(clips/cover.jpg) center / cover no-repeat; }
-.cover.is-live { background-image: none; }
-/* the site's own particle logo, running here (cover.js); the still stays without WebGL */
-.cover .live { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1s ease; }
-.cover .live.is-on { opacity: 1; }
-.cover .live canvas { touch-action: pan-x !important; }
-.cover .text { pointer-events: none; gap: 8px; }
-.cover h1 { font-size: clamp(32px, 4.4vw, 76px); }
-.cover .serif { font-size: clamp(20px, 2vw, 34px); }
-.walk { justify-items: center; align-content: center; text-align: center; }
-.walk .frame { position: relative; width: min(100%, calc((100dvh - 290px) * 16 / 9)); min-width: min(100%, 300px); aspect-ratio: 16 / 9; }
-.walk video { height: 100%; object-fit: contain; }
-.soon { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; padding: 20px; border: 1px dashed var(--line); background: #050505; font: 13px/1.6 var(--mono); color: var(--muted); }
-.soon[hidden] { display: none; }
 dl { display: grid; margin: 0; width: 100%; border-top: 1px solid var(--line); }
 dl div { display: grid; grid-template-columns: minmax(110px, 1fr) 2.6fr; gap: 20px; padding: clamp(10px, 1.7vh, 18px) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 dt { font-size: clamp(16px, 1.3vw, 21px); }
 dd { margin: 0; color: var(--muted); font-size: clamp(15px, 1.2vw, 19px); line-height: 1.45; }
+ .how dt { font-size: 15px; } .how dd { font-size: 15px; } .slide:first-child .text { gap: 14px; } .how div { grid-template-columns: minmax(96px, 1fr) 2fr; gap: 14px; padding: 9px 0; }
+.shots { display: grid; gap: 14px; min-width: 0; }
+.shots img { display: block; max-width: 100%; max-height: calc(100dvh - 200px); height: auto; border: 1px solid var(--line); }
+.shots img:not(:only-child) { max-height: calc(100dvh - 330px); }
+.ask h3 { margin: 0 0 12px; font-weight: 500; font-size: 17px; color: var(--muted); } .ask ol + h3 { margin-top: 34px; }
+.small { font-size: 14px; }
 .phones { display: flex; justify-content: center; gap: clamp(12px, 2vw, 32px); }
 .phones video { width: auto; height: min(68dvh, 720px); aspect-ratio: 390 / 844; object-fit: cover; border-radius: 26px; min-width: 0; }
 ol { margin: 0; padding: 0; list-style: none; width: 100%; border-top: 1px solid var(--line); }
@@ -68,66 +58,48 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
 <body>
 <main class="deck" id="deck" tabindex="0" aria-label="The intro, slide by slide">
 
-  <section class="slide cover" aria-label="Cover">
-    <div class="live" id="live" role="img" aria-label="The Noore Studios particle logo. Move over it to stir it."></div>
+  <section class="slide split" aria-label="Intro proposal">
     <div class="text">
-      <h1>Welcome to your universe</h1>
-      <p class="serif">The intro for Noore Studios</p>
-    </div>
-  </section>
-
-  <section class="slide walk" aria-label="Video walkthrough">
-    <h2>Let me show you around</h2>
-    <div class="frame">
-      <video id="walkthrough" src="clips/walkthrough.mp4" controls playsinline preload="metadata"></video>
-      <div class="soon" id="soon" hidden>Video coming soon</div>
-    </div>
-  </section>
-
-  <section class="slide split" aria-label="The idea">
-    <div class="text">
-      <h2>You wanted a way into another dimension</h2>
-      <p>An image people touch with their hands, that breaks apart and carries them into your world. So your photos became the world.</p>
-      <p class="serif">noor, the Arabic word for light</p>
-    </div>
-    <div class="wide"><video src="clips/figure.mp4" poster="clips/figure.jpg" muted loop playsinline preload="metadata" aria-label="A photo rises as a 3D figure, bursts into a spiral of particles and comes back"></video></div>
-  </section>
-
-  <section class="slide split" aria-label="The logo becomes the galaxy">
-    <div class="text">
-      <h2>Your logo becomes a galaxy</h2>
-      <p>The name is made of particles. Stir them with the mouse, or press and hold to pull them in. Then the same particles fly out and form the galaxy.</p>
+      <h1>Intro and admin proposal for Noore Studios</h1>
+      <p>The intro is a particle system built on your logo, which users can stir and drag with their mouse. From here, users can choose to:</p>
+      <dl class="how"><div><dt>Enter the site</dt><dd>Go straight in</dd></div><div><dt>Explore the film</dt><dd>Browse with their mouse</dd></div><div><dt>Use hand control</dt><dd>Browse with hand tracking</dd></div></dl>
+      <p>Explore the film and hand control both lead to the second section, where the Noore particle system morphs into a galaxy.</p>
+      <p class="small">This deck also covers your admin page, where you read bookings and see how many people visit.</p>
     </div>
     <div class="wide"><video src="clips/morph.mp4" poster="clips/morph.jpg" muted loop playsinline preload="metadata" aria-label="The particle logo is stirred, then becomes the galaxy"></video></div>
   </section>
 
-  <section class="slide split" aria-label="Travel">
+  <section class="slide split" aria-label="The galaxy">
     <div class="text">
-      <h2>Every photo is in there</h2>
-      <p>All 58, as polaroids on a film that winds through space. Drag, scroll or swipe to travel. The small map shows where you are.</p>
+      <h2>A galaxy of your photos</h2>
+      <p>The second particle system is a galaxy, with every photo on the site as a polaroid. Users travel through all of it.</p>
+      <dl class="how"><div><dt>With a mouse</dt><dd>Scroll or drag to travel. Click a photo to open it</dd></div><div><dt>With hands</dt><dd>Circle with the right hand to advance. Point with the left hand, then pinch and hold to enter a photo</dd></div></dl>
+      <p class="small">The camera image stays on the visitor's device and is never uploaded.</p>
     </div>
     <div class="wide"><video src="clips/travel.mp4" poster="clips/travel.jpg" muted loop playsinline preload="metadata" aria-label="Travelling through the photos of the galaxy"></video></div>
   </section>
 
-  <section class="slide split" aria-label="Hand control">
+  <section class="slide split" aria-label="3D models">
     <div class="text">
-      <h2>Then put the mouse down</h2>
-      <p>With a webcam, visitors move through it with their hands. The camera image stays on their device and is never uploaded.</p>
+      <h2>Every photo becomes a 3D particle model</h2>
+      <p>Opening a photo creates its 3D model, which users can play with and turn into particles.</p>
+      <dl class="how"><div><dt>With a mouse</dt><dd>Press and hold for a particle explosion</dd></div><div><dt>With hands</dt><dd>One fist, or both for a bigger one. The particles follow the hands</dd></div></dl>
     </div>
-    <dl>
-      <div><dt>Right hand</dt><dd>Draw circles to travel: clockwise to go on, the other way to go back</dd></div>
-      <div><dt>Left hand</dt><dd>Point at a photo, then pinch and hold to open it</dd></div>
-      <div><dt>One fist</dt><dd>With a figure open, it bursts into particles that follow your hand</dd></div>
-      <div><dt>Both fists</dt><dd>A bigger burst between your hands</dd></div>
-      <div><dt>Left fist</dt><dd>In the galaxy, rise up and see it all from above</dd></div>
-      <div><dt>Pinch on ENTER</dt><dd>Hold it to go into the site. Pinch and hold anywhere else to go back</dd></div>
-    </dl>
+    <div class="wide"><video src="clips/figure.mp4" poster="clips/figure.jpg" muted loop playsinline preload="metadata" aria-label="A photo rises as a 3D model, bursts into a spiral of particles and comes back"></video></div>
+  </section>
+
+  <section class="slide split" aria-label="View from above">
+    <div class="text">
+      <h2>See it all from above</h2>
+      <p>With hand tracking, users make a fist with their left hand and rise above the whole galaxy while the photos trade places. Opening the hand brings them back down.</p>
+    </div>
+    <div class="wide"><video src="clips/above.mp4" poster="clips/above.jpg" muted loop playsinline preload="metadata" aria-label="The view rises above the whole galaxy and comes back down"></video></div>
   </section>
 
   <section class="slide split" aria-label="Into the site">
     <div class="text">
       <h2>And through, into your work</h2>
-      <p>ENTER pulls you into the light and out on Selected Work. Anyone in a hurry can press Enter the site at any time.</p>
+      <p>Clicking ENTER, or pinching and holding it, pulls you into the light and out on Selected Work. Anyone in a hurry can press Enter the site at any time.</p>
     </div>
     <div class="wide"><video src="clips/site.mp4" poster="clips/site.jpg" muted loop playsinline preload="metadata" aria-label="Entering the site through the figure"></video></div>
   </section>
@@ -135,28 +107,67 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
   <section class="slide split" aria-label="On a phone">
     <div class="text">
       <h2>It fits in a pocket</h2>
-      <p>On a phone it all works by touch: tap a photo to open it, swipe to travel, press and hold to burst it. No camera needed.</p>
+      <p>On a phone the logo lives on a sphere, and it all works by touch: drag to stir it, tap a photo to open it, swipe to travel, press and hold to burst it. No camera needed.</p>
     </div>
     <div class="phones">
-      <video src="clips/phone-travel.mp4" poster="clips/phone-travel.jpg" muted loop playsinline preload="metadata" aria-label="Swiping through the galaxy on a phone"></video>
-      <video src="clips/phone-figure.mp4" poster="clips/phone-figure.jpg" muted loop playsinline preload="metadata" aria-label="Opening and bursting a photo on a phone"></video>
+      <video src="clips/phone-intro.mp4" poster="clips/phone-intro.jpg" muted loop playsinline preload="metadata" aria-label="Stirring the particle sphere on a phone, then it becomes the galaxy"></video>
+      <video src="clips/phone-figure.mp4" poster="clips/phone-figure.jpg" muted loop playsinline preload="metadata" aria-label="From the sphere to opening and bursting a photo on a phone"></video>
     </div>
+  </section>
+
+  <section class="slide split" aria-label="Your admin page">
+    <div class="text">
+      <h2>Your admin page</h2>
+      <p>A private page, behind a password, with two tabs: Bookings, where requests from your Book form arrive, and Analytics, which shows your site's visits.</p>
+      <p>It works on computer and phone, and updates itself while it's open.</p>
+      <p class="small">The bookings and numbers on these slides are samples.</p>
+    </div>
+    <div class="shots"><img src="clips/admin-login.webp" alt="The admin sign-in page"></div>
+  </section>
+
+  <section class="slide split" aria-label="The inbox">
+    <div class="text">
+      <h2>Every request lands in your inbox</h2>
+      <dl class="how"><div><dt>New</dt><dd>Unread requests stand out, with a count on the tab</dd></div><div><dt>Open</dt><dd>Opening one marks it as read. You can mark it unread again</dd></div><div><dt>Archive</dt><dd>Moves it out of the inbox. You can move it back anytime</dd></div><div><dt>Delete</dt><dd>Removes old requests and their files for good, after asking you to confirm</dd></div></dl>
+    </div>
+    <div class="shots"><img src="clips/admin-inbox.webp" alt="The bookings inbox with two new requests"></div>
+  </section>
+
+  <section class="slide split" aria-label="Inside a request">
+    <div class="text">
+      <h2>Everything they sent, in one place</h2>
+      <p>Name, email, phone, whether texting is OK, social, shoot date, other dates, deadline, creative support, hair and makeup, and their vision.</p>
+    </div>
+    <div class="shots"><img src="clips/admin-request.webp" alt="An open booking request"></div>
+  </section>
+
+  <section class="slide split" aria-label="Reply, copy and download">
+    <div class="text">
+      <h2>Reply, copy and download</h2>
+      <dl class="how"><div><dt>Reply by email</dt><dd>Opens your preferred email app with their address filled in. You send it from there; sending from the admin page isn't set up right now</dd></div><div><dt>Copy all details</dt><dd>Copies the whole request as text, so you can paste it into any AI assistant (LLM) you like</dd></div><div><dt>Download all</dt><dd>Saves every image and file together as a zip. You can also download each one individually</dd></div></dl>
+    </div>
+    <div class="shots"><img src="clips/admin-actions.webp" alt="The buttons on a request"><img src="clips/admin-files.webp" alt="The files of a request, with Download all"></div>
+  </section>
+
+  <section class="slide split" aria-label="Analytics">
+    <div class="text">
+      <h2>See how your site is doing</h2>
+      <p>Visits and page views, a daily chart, top pages, where visitors come from, countries and devices. Choose 24 hours, 7 days or 30 days.</p>
+    </div>
+    <div class="shots"><img src="clips/admin-analytics.webp" alt="The analytics tab"></div>
   </section>
 
   <section class="slide split" aria-label="Your turn">
     <div class="text">
-      <h2>Your turn to play</h2>
-      <p>Best on a computer with a webcam. Come back and tell me what you love and what you'd change.</p>
-      <a class="pill" href="https://noore-studios.pages.dev" target="_blank" rel="noopener">Open the site</a>
+      <h2>Your turn</h2>
+      <p>Tell me what you love and what you'd change.</p>
     </div>
-    <ol>
-      <li>Does it feel like entering another dimension?</li>
-      <li>Does the burst do what you pictured for the pixels?</li>
-      <li>Names, notes and credits for each shoot <span>The ones on the site now are samples</span></li>
-      <li>Your Instagram and clients or press</li>
-      <li>Your final photo picks and pairs</li>
-      <li>Your domain name</li>
-    </ol>
+    <div class="ask">
+      <h3>The intro</h3>
+      <ol><li>Does it feel like entering another dimension?</li><li>Does the burst do what you pictured for the pixels?</li></ol>
+      <h3>The admin page</h3>
+      <ol><li>Is anything missing from a request?</li><li>Is the inbox easy to use?</li></ol>
+    </div>
   </section>
 
 </main>
@@ -178,6 +189,7 @@ function arrive(i) {
   prev.disabled = i === 0; next.disabled = i === slides.length - 1;
   // the next slide's clips load while this one is on screen
   for (const v of slides[i + 1]?.querySelectorAll('video') ?? []) if (v.muted) v.preload = 'auto';
+  for (const m of slides[i + 1]?.querySelectorAll('img') ?? []) void m.decode?.().catch(() => {});
   slides.forEach((s, k) => {
     s.inert = k !== i;
     for (const v of s.querySelectorAll('video')) {
@@ -197,31 +209,7 @@ addEventListener('keydown', (e) => {
   if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(now + 1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(now - 1); }
 });
-const walk = document.getElementById('walkthrough');
-const missing = () => { document.getElementById('soon').hidden = false; walk.hidden = true; };
-walk.addEventListener('error', missing);
-if (walk.error) missing();
 arrive(0);
-
-// the cover's logo runs only while the cover is on screen
-const live = document.getElementById('live');
-let stage = null, wanted = false, busy = false;
-async function cover() {
-  wanted = now === 0;
-  if (busy) return;
-  if (!wanted) { if (stage) { stage.dispose(); stage = null; live.classList.remove('is-on'); live.replaceChildren(); } return; }
-  if (stage) return;
-  busy = true;
-  try {
-    const { start } = await import('./cover.js');
-    stage = await start(live, 'logo.png', calm.matches);
-    live.parentElement.classList.add('is-live');
-  } catch (e) { live.replaceChildren(); wanted = false; console.warn('live logo unavailable', e); return; }
-  finally { busy = false; }
-  if (now !== 0) cover();
-}
-deck.addEventListener('scroll', () => { clearTimeout(cover.t); cover.t = setTimeout(cover, 250); }, { passive: true });
-cover();
 </script>
 </body>
 </html>
