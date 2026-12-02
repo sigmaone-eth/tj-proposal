@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wOJh/wOhgy3SvldFDV816+FNJM7oH4KMBjw9XIwGBXA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://noore-api.estefanogomez23.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0+Hs+lTHdorfxtrPKry3OfAlvfY+dX1R4rvDWUS8sbA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://noore-api.estefanogomez23.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Noore Photo Picks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,28 @@ body.is-dragging .slot-foot, body.is-dragging .pair-head .text-btn, body.is-drag
 .pick { border: 1px solid var(--line); background: none; border-radius: 8px; padding: 7px 9px; font-size: 11px; color: var(--muted); text-align: left; }
 .pick[aria-pressed="true"] { border-color: var(--fg); color: var(--fg); }
 
+/* Shoots (TJ, Dec 1): each shoot's photos, grouped as on the site's project pages, with the words that show under them there. */
+.shoots { display: grid; gap: 56px; }
+.shoot { display: grid; gap: 18px; padding-top: 22px; border-top: 1px solid var(--line); }
+.shoot-meta { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.shoot-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.shoot-strip .frame { flex: none; width: 96px; }
+.shoot-strip .frame.is-cut img { opacity: .25; filter: grayscale(1); }
+.shoot-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+.shoot-left { display: grid; gap: 14px; }
+@media (max-width: 760px) { .shoot-body { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; }
+.field > span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.shoot input, .shoot textarea { width: 100%; max-width: 100%; background: var(--raise); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; }
+.shoot input:focus, .shoot textarea:focus { border-color: var(--fg); outline: none; }
+.shoot input.title { font-size: clamp(20px, 3vw, 30px); letter-spacing: -.01em; padding: 8px 12px; }
+.shoot textarea { min-height: 110px; line-height: 1.7; resize: vertical; }
+.shoot [readonly] { resize: none; }
+.credits-box { display: grid; gap: 8px; padding: 14px 0; border-block: 1px solid var(--line); }
+.credit { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) 28px; gap: 8px; align-items: center; }
+.credit input { padding: 8px 10px; }
+.credit input.role { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--muted); }
+body.view-only [data-act="add-credit"], body.view-only [data-act="del-credit"] { display: none !important; }
 textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; background: var(--raise); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: inherit; }
 
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--scrim); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
@@ -140,7 +162,7 @@ textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; ba
   </div>
   <div class="head-cols">
     <div>
-    <p class="lede">Hi TJ. Every photo you sent is here. In <b>All photos</b>, put each one in Editorial or Branding, or cut it, and tap <b>+ Selected Work</b> on the ones you want on the main page. In <b>Selected Work pairs</b>, check them two per row, in the order you want them displayed on the site.</p>
+    <p class="lede">Hi TJ. Every photo you sent is here. In <b>All photos</b>, put each one in Editorial or Branding, or cut it, and tap <b>+ Selected Work</b> on the ones you want on the main page. In <b>Selected Work pairs</b>, check them two per row, in the order you want them displayed on the site. In <b>Shoots</b>, give each shoot its name, a short note and the credits, exactly as they'll show on that shoot's page.</p>
     <p class="lede"><b>When you're done:</b> everything saves automatically as you go, so there's nothing to send. Just reply to Estefano's email to say your picks are final. You can come back and change them anytime before then.</p>
     </div>
     <div id="pairs-help">
@@ -153,6 +175,7 @@ textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; ba
 <nav class="tabs wrap" aria-label="Views">
   <button class="tab" id="tab-pairs" role="tab" aria-selected="true" data-view="pairs">Selected Work pairs<span class="n" id="n-pairs"></span></button>
   <button class="tab" id="tab-all" role="tab" aria-selected="false" data-view="all">All photos<span class="n" id="n-all"></span></button>
+  <button class="tab" id="tab-shoots" role="tab" aria-selected="false" data-view="shoots">Shoots<span class="n" id="n-shoots"></span></button>
   <div class="filters" id="filters" hidden>
     <button class="chip" data-filter="all" aria-pressed="true">All</button>
     <button class="chip" data-filter="editorial" aria-pressed="false">Editorial</button>
@@ -168,6 +191,10 @@ textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; ba
   <section class="view" id="view-all" hidden>
     <p class="hint">Put each photo in Editorial or Branding, or <b>Cut</b> it to keep it off the site. Tap <b>+ Selected Work</b> to add it to the next open spot in your pairs: the first photo starts Pair 1, the second completes it, the third starts Pair 2. Cut photos stay here, greyed out, in case you change your mind.</p>
     <div class="grid" id="grid"></div>
+  </section>
+  <section class="view" id="view-shoots" hidden>
+    <p class="hint">Each shoot here is one project page on the site: clicking a photo opens its shoot, and scrolling down shows its <b>name</b>, a <b>short note</b> and the <b>credits</b>. Fill them in for every shoot. A name you leave empty keeps the working name; empty credits stay off the page. Use <b>+ Add a credit</b> for more people (photographer, set design, brand…) and <b>×</b> to drop one. It saves as you type.</p>
+    <div class="shoots" id="shoots"></div>
   </section>
 
 </main>
@@ -191,8 +218,22 @@ const byId = new Map(PHOTOS.map(p => [p.id, p]));
 const ORDER = [...PHOTOS.filter(p => p.batch === 2), ...PHOTOS.filter(p => p.batch === 1)];
 const short = p => p.original.replace(/\.(jpe?g)$/i, '').replace(/^C4335530-.*/, 'C4335530');
 
+// Shoots, grouped as the site groups them (one project page each; same slugs as the site).
+const slugOf = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const SHOOTS = [];
+const shootBySlug = new Map();
+for (const p of ORDER) {
+  const slug = slugOf(p.shoot);
+  if (!shootBySlug.has(slug)) { const sh = { slug, name: p.shoot, photos: [] }; shootBySlug.set(slug, sh); SHOOTS.push(sh); }
+  shootBySlug.get(slug).photos.push(p);
+}
+const NOTE_HINT = 'A short note about this shoot: the idea behind it, where it was made and who it was for. Two or three sentences is plenty.';
+const DEFAULT_ROLES = ['Model', 'Styling', 'Hair & makeup'];
+const LIMIT = { title: 120, note: 1200, role: 60, name: 160, credits: 12 };
+const freshShoot = () => ({ title: '', note: '', credits: DEFAULT_ROLES.map(role => ({ role, name: '' })) });
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function freshState() {
-  return { cat: Object.fromEntries(PHOTOS.map(p => [p.id, p.category])), sel: [...FIRST_PASS], notes: '' };
+  return { cat: Object.fromEntries(PHOTOS.map(p => [p.id, p.category])), sel: [...FIRST_PASS], shoots: {} };
 }
 function clean(s) {
   const base = freshState();
@@ -200,7 +241,14 @@ function clean(s) {
   const cat = { ...base.cat };
   if (s.cat && typeof s.cat === 'object') for (const [k, v] of Object.entries(s.cat)) if (byId.has(k) && LABEL[v]) cat[k] = v;
   const sel = Array.isArray(s.sel) ? [...new Set(s.sel.filter(id => byId.has(id)))] : base.sel;
-  return { cat, sel, notes: typeof s.notes === 'string' ? s.notes : '' };
+  const shoots = {};
+  const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+  if (s.shoots && typeof s.shoots === 'object') for (const [k, v] of Object.entries(s.shoots)) {
+    if (!shootBySlug.has(k) || !v || typeof v !== 'object') continue;
+    const credits = Array.isArray(v.credits) ? v.credits.slice(0, LIMIT.credits).map(c => ({ role: str(c && c.role, LIMIT.role), name: str(c && c.name, LIMIT.name) })) : freshShoot().credits;
+    shoots[k] = { title: str(v.title, LIMIT.title), note: str(v.note, LIMIT.note), credits };
+  }
+  return { cat, sel, shoots };
 }
 
 let state = freshState();
@@ -254,15 +302,44 @@ function renderGrid() {
   }).join('') : '<p class="hint">No photos here yet.</p>';
 }
 
+function renderShoots() {
+  const ro = VIEW_ONLY ? ' readonly' : '';
+  $('shoots').innerHTML = SHOOTS.map((sh, i) => {
+    const v = state.shoots[sh.slug] || freshShoot();
+    const cut = sh.photos.filter(p => state.cat[p.id] === 'cut').length;
+    const strip = sh.photos.map(p => `<div class="frame${state.cat[p.id] === 'cut' ? ' is-cut' : ''}">${img(p, i < 3, '96px')}</div>`).join('');
+    const credits = v.credits.map((c, j) => `<div class="credit">
+        <input class="role" data-shoot="${sh.slug}" data-field="role" data-j="${j}" value="${esc(c.role)}" maxlength="${LIMIT.role}" placeholder="Role" aria-label="${esc(sh.name)}: credit ${j + 1}, role"${ro}>
+        <input data-shoot="${sh.slug}" data-field="name" data-j="${j}" value="${esc(c.name)}" maxlength="${LIMIT.name}" placeholder="Name" aria-label="${esc(sh.name)}: credit ${j + 1}, name"${ro}>
+        <button class="icon" data-act="del-credit" data-shoot="${sh.slug}" data-j="${j}" aria-label="${esc(sh.name)}: remove credit ${j + 1}">×</button>
+      </div>`).join('');
+    return `<article class="shoot">
+      <div class="shoot-meta">Shoot ${i + 1} of ${SHOOTS.length} · ${sh.photos.length} photo${sh.photos.length > 1 ? 's' : ''}${cut ? ` (${cut} cut)` : ''} · working name: ${esc(sh.name)}</div>
+      <div class="shoot-strip">${strip}</div>
+      <div class="shoot-body">
+        <div class="shoot-left">
+          <label class="field"><span>Shoot name</span><input class="title" data-shoot="${sh.slug}" data-field="title" value="${esc(v.title)}" maxlength="${LIMIT.title}" placeholder="${esc(sh.name)}"${ro}></label>
+          <label class="field"><span>Short note</span><textarea data-shoot="${sh.slug}" data-field="note" maxlength="${LIMIT.note}" placeholder="${esc(NOTE_HINT)}"${ro}>${esc(v.note)}</textarea></label>
+        </div>
+        <div class="field"><span>Credits</span>
+          <div class="credits-box">${credits || '<span class="shoot-meta">No credits yet</span>'}</div>
+          <div><button class="text-btn" data-act="add-credit" data-shoot="${sh.slug}" ${v.credits.length >= LIMIT.credits ? 'disabled' : ''}>+ Add a credit</button></div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
 function renderCounts() {
   const n = k => PHOTOS.filter(p => state.cat[p.id] === k).length;
   $('counts').textContent = `${n('editorial')} Editorial · ${n('branding')} Branding · ${n('cut')} cut · ${state.sel.length} on Selected Work`;
   $('n-pairs').textContent = `(${Math.ceil(state.sel.length / 2)})`;
   $('n-all').textContent = `(${PHOTOS.length})`;
+  $('n-shoots').textContent = `(${SHOOTS.length})`;
 }
 
 function render() {
-  if (view === 'pairs') renderPairs(); else renderGrid();
+  if (view === 'pairs') renderPairs(); else if (view === 'shoots') renderShoots(); else renderGrid();
   renderCounts();
 }
 
@@ -303,7 +380,7 @@ async function push() {
   if (saving) { again = true; return; }
   saving = true; again = false;
   try {
-    const res = await fetch(API, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-picks-key': key }, body: JSON.stringify({ cat: state.cat, sel: state.sel }), keepalive: true });
+    const res = await fetch(API, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-picks-key': key }, body: JSON.stringify({ cat: state.cat, sel: state.sel, shoots: state.shoots }), keepalive: true });
     if (!res.ok) throw new Error(String(res.status));
     const out = await res.json();
     dirty = false;
@@ -318,6 +395,17 @@ async function push() {
 addEventListener('pagehide', () => { if (online && dirty) { clearTimeout(saveTimer); push(); } });
 
 // ---- Events
+// Typing a shoot's name, note or credits: saved a little after you pause, without redrawing the box you're in.
+document.addEventListener('input', e => {
+  const t = e.target.closest('[data-shoot][data-field]');
+  if (!t || VIEW_ONLY) return;
+  const slug = t.dataset.shoot, f = t.dataset.field;
+  const v = state.shoots[slug] = state.shoots[slug] || freshShoot();
+  if (f === 'title' || f === 'note') v[f] = t.value.slice(0, LIMIT[f]);
+  else { const c = v.credits[+t.dataset.j]; if (c) c[f] = t.value.slice(0, LIMIT[f]); }
+  dirty = true;
+  scheduleSave(1200);
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
@@ -327,6 +415,7 @@ document.addEventListener('click', e => {
     $('view-pairs').hidden = view !== 'pairs';
     $('pairs-help').hidden = view !== 'pairs';
     $('view-all').hidden = view !== 'all';
+    $('view-shoots').hidden = view !== 'shoots';
     $('filters').hidden = view !== 'all';
     try { localStorage.setItem(LOCAL_KEY + '-view', view); } catch {}
     render();
@@ -345,6 +434,8 @@ document.addEventListener('click', e => {
   if (act === 'remove') change(s => s.sel.splice(i, 1));
   else if (act === 'swap') change(s => swap(s.sel, r * 2, r * 2 + 1));
   else if (act === 'cat') change(s => { s.cat[id] = t.dataset.cat; });
+  else if (act === 'add-credit') change(s => { const v = s.shoots[t.dataset.shoot] = s.shoots[t.dataset.shoot] || freshShoot(); if (v.credits.length < LIMIT.credits) v.credits.push({ role: '', name: '' }); });
+  else if (act === 'del-credit') change(s => { const v = s.shoots[t.dataset.shoot] = s.shoots[t.dataset.shoot] || freshShoot(); v.credits.splice(+t.dataset.j, 1); });
   else if (act === 'pick') change(s => { const at = s.sel.indexOf(id); if (at >= 0) s.sel.splice(at, 1); else s.sel.push(id); });
   else if (act === 'up' || act === 'down') {
     const n = Math.ceil(state.sel.length / 2), order = [...Array(n).keys()], to = act === 'up' ? r - 1 : r + 1;
@@ -428,7 +519,7 @@ function endDrag(keep) {
 
 // ---- Start: this device's backup first, then Estefano's store when the link has its key.
 if (!VIEW_ONLY) { try { const v = localStorage.getItem(LOCAL_KEY); if (v) state = clean(JSON.parse(v)); } catch {} }
-try { const v = localStorage.getItem(LOCAL_KEY + '-view'); if (v === 'all') document.getElementById('tab-all').click(); } catch {}
+try { const v = localStorage.getItem(LOCAL_KEY + '-view'); if (v === 'all' || v === 'shoots') document.getElementById('tab-' + v).click(); } catch {}
 render();
 if (VIEW_ONLY) {
   // Estefano's read-only view: fetch TJ's picks now and every 15 seconds while the tab is open.
