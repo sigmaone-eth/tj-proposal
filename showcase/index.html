@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J4uvxuahJi1WaUb/povDBjj7682w5/vWu2sjpwo0jqA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FALe/MF76LCvSzkDi6gqADVCLp0OK30KAjWti62I7fk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Noore Studios: what changed (Dec 2)</title>
@@ -57,6 +57,13 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
 /* Dec 2 showcase: the walkthrough slot, and before/now pairs. */
 .slot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; max-height: calc(100dvh - 190px); width: 100%; border: 1px solid var(--line); background: #050505; }
 .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; background: transparent; z-index: 1; }
+.player { display: grid; gap: 12px; min-width: 0; }
+.player .slot { max-height: calc(100dvh - 240px); }
+.speed { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.speed-label { font: 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.speed button { min-width: 58px; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #000; color: var(--muted); font: 13px/1 var(--mono); cursor: pointer; }
+.speed button:hover { color: var(--fg); }
+.speed button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: #000; }
 .slot-label { font: 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .compare { grid-template-columns: 1fr 1fr; align-items: start; }
 .compare figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
@@ -81,9 +88,17 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
       <p>A walkthrough of the latest updates, from your notes: Editorial and Branding from the first page, and your work shown as two full galleries you just scroll through.</p>
       <p class="small">Live now at <a href="https://nooreuniverse.com">nooreuniverse.com</a></p>
     </div>
-    <div class="slot">
-      <video id="walkthrough" src="clips/walkthrough.mp4" poster="clips/walkthrough.jpg" controls playsinline preload="metadata" aria-label="Walkthrough video of the updates"></video>
-      <span class="slot-label">Walkthrough video</span>
+    <div class="player">
+      <div class="slot">
+        <video id="walkthrough" src="clips/walkthrough.mp4" poster="clips/walkthrough.jpg" controls playsinline preload="metadata" aria-label="Walkthrough video of the updates"></video>
+        <span class="slot-label">Walkthrough video</span>
+      </div>
+      <div class="speed" role="group" aria-label="Playback speed">
+        <span class="speed-label">Speed</span>
+        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+        <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+        <button type="button" data-rate="2" aria-pressed="false">2×</button>
+      </div>
     </div>
   </section>
 
@@ -183,6 +198,16 @@ addEventListener('keydown', (e) => {
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(now - 1); }
 });
 arrive(0);
+// walkthrough speed: 1x / 1.5x / 2x (the voice keeps its pitch)
+const walk = document.getElementById('walkthrough');
+const rates = [...document.querySelectorAll('.speed button')];
+const setRate = (r) => {
+  walk.defaultPlaybackRate = r; walk.playbackRate = r;
+  for (const b of rates) b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === r));
+};
+for (const b of rates) b.addEventListener('click', () => setRate(Number(b.dataset.rate)));
+// the browser's own speed menu (Chrome's ⋮) keeps the buttons in step
+walk.addEventListener('ratechange', () => { for (const b of rates) b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === walk.playbackRate)); });
 </script>
 </body>
 </html>
