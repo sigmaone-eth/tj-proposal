@@ -90,7 +90,11 @@ ol li span { display: block; color: var(--muted); font-size: clamp(14px, 1.1vw, 
     </div>
     <div class="player">
       <div class="slot">
-        <video id="walkthrough" src="clips/walkthrough.mp4" poster="clips/walkthrough.jpg" controls playsinline preload="metadata" aria-label="Walkthrough video of the updates"></video>
+        <!-- AV1 (sharper, 1440×900) where the browser can play it; H.264 (1280×800) everywhere else -->
+        <video id="walkthrough" poster="clips/walkthrough.jpg" controls playsinline preload="metadata" aria-label="Walkthrough video of the updates">
+          <source src="clips/walkthrough-av1.mp4" type='video/mp4; codecs="av01.0.08M.10, opus"'>
+          <source src="clips/walkthrough.mp4" type='video/mp4; codecs="avc1.640020, mp4a.40.2"'>
+        </video>
         <span class="slot-label">Walkthrough video</span>
       </div>
       <div class="speed" role="group" aria-label="Playback speed">
