@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0+Hs+lTHdorfxtrPKry3OfAlvfY+dX1R4rvDWUS8sbA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://noore-api.estefanogomez23.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-83Ii4oQFD5zs4/wZecfoPlHI8mzIDMq4XUmylBCtcgg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://noore-api.estefanogomez23.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Noore Photo Picks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,25 +158,18 @@ textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; ba
 <header class="wrap">
   <div class="head-top">
   <div class="brand">Noore Studios <span class="dash" aria-hidden="true"></span><em>Photo picks</em></div>
-  <h1>Sort the work, then pair it for Selected Work</h1>
+  <h1>Sort the work</h1>
   </div>
   <div class="head-cols">
     <div>
-    <p class="lede">Hi TJ. Every photo you sent is here. In <b>All photos</b>, put each one in Editorial or Branding, or cut it, and tap <b>+ Selected Work</b> on the ones you want on the main page. In <b>Selected Work pairs</b>, check them two per row, in the order you want them displayed on the site. In <b>Shoots</b>, give each shoot its name, a short note and the credits, exactly as they'll show on that shoot's page.</p>
+    <p class="lede">Hi TJ. Every photo you sent is here. Put each one in <b>Editorial</b> or <b>Branding</b>, or <b>Cut</b> it to keep it off the site. The photos in the galaxy on the home page, and their order, are now chosen in the <b>Galaxy</b> tab of your admin page.</p>
     <p class="lede"><b>When you're done:</b> everything saves automatically as you go, so there's nothing to send. Just reply to Estefano's email to say your picks are final. You can come back and change them anytime before then.</p>
-    </div>
-    <div id="pairs-help">
-    <p class="hint">Pairs are made in <b>All photos</b>. Tap <b>+ Selected Work</b> on a photo and it becomes the left side of <b>Pair 1</b>. The next photo you pick fills the right side of Pair 1, the one after that starts Pair 2, and so on. Pairs show here top to bottom, in the order visitors scroll. Use <b>⇄ Swap</b> to switch a pair's left and right, and <b>×</b> to take a photo out.</p>
-    <p class="hint"><b>To change the order:</b> grab a pair by <b>⠿ Move</b> and drag it up or down (on a phone, hold and drag with your finger). Put your favorite at the top. You can also tap <b>↑</b> or <b>↓</b> to move a pair one spot.</p>
     </div>
   </div>
 </header>
 
 <nav class="tabs wrap" aria-label="Views">
-  <button class="tab" id="tab-pairs" role="tab" aria-selected="true" data-view="pairs">Selected Work pairs<span class="n" id="n-pairs"></span></button>
-  <button class="tab" id="tab-all" role="tab" aria-selected="false" data-view="all">All photos<span class="n" id="n-all"></span></button>
-  <button class="tab" id="tab-shoots" role="tab" aria-selected="false" data-view="shoots">Shoots<span class="n" id="n-shoots"></span></button>
-  <div class="filters" id="filters" hidden>
+  <div class="filters" id="filters">
     <button class="chip" data-filter="all" aria-pressed="true">All</button>
     <button class="chip" data-filter="editorial" aria-pressed="false">Editorial</button>
     <button class="chip" data-filter="branding" aria-pressed="false">Branding</button>
@@ -185,11 +178,11 @@ textarea { width: 100%; max-width: 100%; min-height: 120px; resize: vertical; ba
 </nav>
 
 <main class="wrap">
-  <section class="view" id="view-pairs">
+  <section class="view" id="view-pairs" hidden>
     <div class="pairs" id="pairs"></div>
   </section>
-  <section class="view" id="view-all" hidden>
-    <p class="hint">Put each photo in Editorial or Branding, or <b>Cut</b> it to keep it off the site. Tap <b>+ Selected Work</b> to add it to the next open spot in your pairs: the first photo starts Pair 1, the second completes it, the third starts Pair 2. Cut photos stay here, greyed out, in case you change your mind.</p>
+  <section class="view" id="view-all">
+    <p class="hint">Put each photo in Editorial or Branding, or <b>Cut</b> it to keep it off the site. Cut photos stay here, greyed out, in case you change your mind.</p>
     <div class="grid" id="grid"></div>
   </section>
   <section class="view" id="view-shoots" hidden>
@@ -252,7 +245,7 @@ function clean(s) {
 }
 
 let state = freshState();
-let view = 'pairs', filter = 'all';
+let view = 'all', filter = 'all';
 let saveTimer = null, dirty = false;
 
 const $ = id => document.getElementById(id);
@@ -294,10 +287,9 @@ function renderGrid() {
     const c = state.cat[p.id], at = state.sel.indexOf(p.id);
     const seg = ['editorial', 'branding', 'cut'].map(k => `<button data-act="cat" data-id="${p.id}" data-cat="${k}" aria-pressed="${c === k}">${k === 'cut' ? 'Cut' : LABEL[k]}</button>`).join('');
     return `<div class="card${c === 'cut' ? ' is-cut' : ''}">
-      <div class="frame">${img(p, i < 8)}${at >= 0 ? `<span class="badge">Pair ${Math.floor(at / 2) + 1}</span>` : ''}</div>
+      <div class="frame">${img(p, i < 8)}</div>
       <div class="meta"><span>${short(p)}</span><span>${p.shoot}</span></div>
       <div class="seg" role="group" aria-label="Category for ${short(p)}">${seg}</div>
-      <button class="pick" data-act="pick" data-id="${p.id}" aria-pressed="${at >= 0}">${at >= 0 ? `✓ Pair ${Math.floor(at / 2) + 1}, ${at % 2 ? 'right' : 'left'}` : '+ Selected Work'}</button>
     </div>`;
   }).join('') : '<p class="hint">No photos here yet.</p>';
 }
@@ -332,10 +324,7 @@ function renderShoots() {
 
 function renderCounts() {
   const n = k => PHOTOS.filter(p => state.cat[p.id] === k).length;
-  $('counts').textContent = `${n('editorial')} Editorial · ${n('branding')} Branding · ${n('cut')} cut · ${state.sel.length} on Selected Work`;
-  $('n-pairs').textContent = `(${Math.ceil(state.sel.length / 2)})`;
-  $('n-all').textContent = `(${PHOTOS.length})`;
-  $('n-shoots').textContent = `(${SHOOTS.length})`;
+  $('counts').textContent = `${n('editorial')} Editorial · ${n('branding')} Branding · ${n('cut')} cut`;
 }
 
 function render() {
@@ -413,7 +402,6 @@ document.addEventListener('click', e => {
     view = t.dataset.view;
     for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b === t));
     $('view-pairs').hidden = view !== 'pairs';
-    $('pairs-help').hidden = view !== 'pairs';
     $('view-all').hidden = view !== 'all';
     $('view-shoots').hidden = view !== 'shoots';
     $('filters').hidden = view !== 'all';
@@ -519,7 +507,6 @@ function endDrag(keep) {
 
 // ---- Start: this device's backup first, then Estefano's store when the link has its key.
 if (!VIEW_ONLY) { try { const v = localStorage.getItem(LOCAL_KEY); if (v) state = clean(JSON.parse(v)); } catch {} }
-try { const v = localStorage.getItem(LOCAL_KEY + '-view'); if (v === 'all' || v === 'shoots') document.getElementById('tab-' + v).click(); } catch {}
 render();
 if (VIEW_ONLY) {
   // Estefano's read-only view: fetch TJ's picks now and every 15 seconds while the tab is open.
